@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Associato Caroli</title>
+<meta name="description" content="Studio Associato Caroli, Lugo (RA): consulenza del lavoro, paghe, fisco e bilanci dagli anni '60. Corso Matteotti 2/1, tel. 0545 34188.">
+<meta property="og:title" content="Studio Associato Caroli">
+<meta property="og:description" content="Consulenza del lavoro, fiscale e societaria a Lugo dagli anni '60.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#061f3d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","name":"Studio Associato Caroli","telephone":"+39 0545 34188","email":"studio@studioassociatocaroli.it","address":{"@type":"PostalAddress","streetAddress":"Corso Matteotti 2/1","postalCode":"48022","addressLocality":"Lugo","addressRegion":"RA","addressCountry":"IT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"17:30"}],"vatID":"01289640391"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE diretto e umano, come i post di riferimento: persone vere, risposte chiare
+   IDEA il cedolino e le bolle di dialogo: lo studio che parla chiaro, ogni mese
+   PICTURE cedolino in una cornice arrotondata che si sovrappone al blocco blu notte, badge a bolla
+   COLOUR blu vivo #1d5cff, blu notte #061f3d del logo, bianco, oro #c9a060 come accento
+   TYPE Figtree 300 e 800 mescolati nei titoli, Figtree per il testo
+   LAYOUT blocchi molto arrotondati che si sovrappongono; telefono: titolo, cedolino, azioni */
+:root{color-scheme:light dark;--blue:#1d5cff;--blued:#0b3fd0;--navy:#061f3d;--gold:#c9a060;--bg:light-dark(#ffffff,#061428);--ink:light-dark(#061f3d,#eaf1ff);--soft:light-dark(#4b5f7a,#a9b9d4);--line:light-dark(#dbe4f2,#1b3354);--tint:light-dark(#eef3ff,#0a1f3c);--card:light-dark(#ffffff,#0c2447)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(56px,7vw,110px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.04;letter-spacing:-.02em;text-wrap:balance;font-weight:300}
+h1 b,h2 b{font-weight:800}
+h2{font-size:clamp(34px,4.6vw,56px)}
+h3{font-size:22px;font-weight:800}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px/1 Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.w{background:#fff;color:var(--navy)}
+.btn.b{background:var(--blue);color:#fff}
+.btn.o{background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff66}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.badge{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--blue);color:#fff;position:relative;flex:none}
+.badge::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px;z-index:-1}
+.badge svg{width:32px;height:32px}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--blue);display:grid;place-items:center;overflow:hidden;cursor:pointer;clip-path:inset(0 0 0 0 round 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1)}
+#intro.out{clip-path:inset(0 0 100% 0 round 0 0 60px 60px)}
+#intro.gone{display:none}
+.bub{position:absolute;display:flex;flex-direction:column;gap:26px;width:min(88vw,560px)}
+.bub span{display:inline-block;padding:clamp(12px,1.8vw,18px) clamp(20px,2.8vw,30px);border-radius:26px;font-size:clamp(32px,9vw,58px);line-height:1.05;letter-spacing:-.03em;position:relative;opacity:0;transform:scale(.7) translateY(16px);animation:pop .45s cubic-bezier(.34,1.56,.64,1) forwards,leave .35s 1.45s ease-in forwards}
+.bub span::after{content:"";position:absolute;bottom:-9px;width:20px;height:20px;background:inherit;transform:rotate(45deg);border-radius:4px;z-index:-1}
+.bub span:nth-child(odd){align-self:flex-start;background:var(--navy);color:#fff;font-weight:300;border-bottom-left-radius:8px;transform-origin:left bottom}
+.bub span:nth-child(odd)::after{left:22px}
+.bub span:nth-child(even){align-self:flex-end;background:#fff;color:var(--navy);font-weight:800;border-bottom-right-radius:8px;transform-origin:right bottom}
+.bub span:nth-child(even)::after{right:22px}
+.bub span:nth-child(1){animation-delay:.1s,1.35s}
+.bub span:nth-child(2){animation-delay:.35s,1.42s}
+.bub span:nth-child(3){animation-delay:.6s,1.49s}
+.bub span b{font-weight:800;color:var(--gold)}
+.ilogo{position:absolute;background:#fff;border-radius:40px;padding:clamp(28px,5vw,48px) clamp(30px,6vw,60px);width:min(80vw,420px);opacity:0;transform:scale(.7);animation:pop .55s 1.65s cubic-bezier(.34,1.56,.64,1) forwards;box-shadow:0 40px 80px -40px #00103a}
+.ilogo img{width:100%;height:auto}
+.ilogo::after{content:"";position:absolute;left:50%;bottom:-14px;width:30px;height:30px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:5px;z-index:-1}
+#skip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom,0px));right:max(22px,4vw);color:#fff;font:600 15px Figtree,sans-serif;background:#ffffff26;border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes leave{to{opacity:0;transform:translateY(-30px) scale(.9)}}
+/* nav */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nv{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:18px;white-space:nowrap}
+.logo .mk{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--navy)}
+.logo .mk img{width:34px;height:auto}
+.links{display:flex;align-items:center;gap:clamp(12px,2vw,28px);font-weight:600;font-size:15px}
+.links a{text-decoration:none}.links>a:not(.btn):hover{color:var(--blue)}
+.links .btn{min-height:44px;padding:0 18px;font-size:15px}
+#mb{display:none;background:var(--tint);border:0;color:var(--ink);width:46px;height:46px;border-radius:14px;cursor:pointer}
+#mb svg{width:24px;height:24px}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#3f78ff 0,var(--blue) 45%,var(--blued) 100%);color:#fff;overflow:hidden;padding-bottom:40px}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}
+.say{background:var(--navy);border-radius:44px;padding:clamp(30px,4.5vw,60px);position:relative;z-index:1;margin-right:-60px;padding-right:calc(clamp(30px,4.5vw,60px) + 60px)}
+.say h1{font-size:clamp(42px,5.8vw,82px)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:#c4d3f0;max-width:28em;margin-top:24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.frame{position:relative;z-index:2;background:#fff;border-radius:44px;padding:clamp(14px,2vw,22px);box-shadow:0 50px 90px -40px #00134d}
+.frame .badge{position:absolute;top:-38px;right:34px;background:var(--gold);color:var(--navy);z-index:3}
+.paper{background:#fff;color:#061f3d;border-radius:28px;padding:clamp(18px,2.4vw,30px);border:1.5px solid #e2e9f5;font-size:15px;position:relative}
+.ready .paper{animation:out 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes out{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
+.ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid #061f3d}
+.ph b{font-size:18px}.ph span{color:#4b5f7a;font-size:14px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 0;border-bottom:1px dashed #b9c7dc;font-size:13px;color:#4b5f7a}
+.who strong{display:block;color:#061f3d;font-size:15px}
+.rows{list-style:none;margin:0;padding:4px 0 0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:9px 0;border-bottom:1px solid #e8eef7}
+.ready .rows li{animation:ln .45s both}
+.rows li:nth-child(1){animation-delay:.5s}.rows li:nth-child(2){animation-delay:.62s}.rows li:nth-child(3){animation-delay:.74s}.rows li:nth-child(4){animation-delay:.86s}.rows li:nth-child(5){animation-delay:.98s}
+@keyframes ln{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.num{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.neg{color:#4b5f7a}
+.net{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 18px;background:var(--blue);color:#fff;border-radius:20px}
+.net span{font-weight:700}
+.net .num{font-size:clamp(26px,3.2vw,38px);font-weight:600}
+.net .num sup{font-size:.5em;vertical-align:.8em}
+.note{font-size:13px;color:#7b8ca5;margin-top:10px}
+.contacts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:15px;font-weight:500}
+.contacts a,.contacts span{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.contacts svg{width:18px;height:18px}
+/* studio */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.blk{background:var(--tint);border-radius:44px;padding:clamp(30px,4vw,56px);position:relative}
+.blk h2 b{color:var(--blue)}
+.blk p{margin-top:22px;font-size:18px}
+.blk .badge{position:absolute;top:-24px;right:20px}
+@media(max-width:600px){.blk .badge{right:-6px;top:-30px;width:56px;height:56px}}
+.pills{display:grid;gap:16px}
+.pill{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:20px 24px 20px 20px;border-radius:28px;border:1.5px solid var(--line);background:var(--card)}
+.pill .badge{width:56px;height:56px;border-radius:16px}
+.pill .badge::after{display:none}
+.pill b{display:block;font-size:18px}
+.pill p{color:var(--soft);font-size:16px}
+/* servizi */
+.svc{background:var(--tint)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head p{color:var(--soft);max-width:28em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font:700 15px Figtree,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
+.tab[aria-selected=true]{background:var(--blue);color:#fff;box-shadow:none}
+.panel{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch}
+.pl{background:var(--navy);color:#fff;border-radius:44px;padding:clamp(28px,4vw,52px);margin-right:-44px;padding-right:calc(clamp(28px,4vw,52px) + 44px);display:flex;flex-direction:column;gap:16px}
+.pl .badge{margin-bottom:10px}
+.pl h3{font-size:clamp(30px,3.4vw,42px);font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.pl p{color:#c4d3f0}
+.pl .btn{align-self:start;margin-top:auto}
+.pr{background:var(--card);border-radius:44px;padding:clamp(24px,3.5vw,44px);position:relative;z-index:1;box-shadow:0 30px 60px -40px #0b3fd055}
+.pr ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.pr li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pr li svg{width:20px;height:20px;margin-top:2px;color:var(--blue)}
+/* soci */
+.team{background:var(--blue);color:#fff}
+.team .head p{color:#d4e0ff}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;color:#061f3d;border-radius:36px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.av{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:26px;font-weight:800;background:var(--navy);color:#fff;margin-bottom:8px;position:relative}
+.av::after{content:"";position:absolute;left:22px;bottom:-8px;width:18px;height:18px;background:inherit;transform:rotate(45deg);border-radius:3px;z-index:-1}
+.card:nth-child(2) .av{background:var(--gold);color:var(--navy)}
+.card:nth-child(3) .av{background:#e7eeff;color:var(--blue)}
+.card small{color:#4b5f7a;font-size:15px}
+.card a{margin-top:auto;padding-top:14px;font-weight:600;font-size:15px;overflow-wrap:anywhere;color:var(--blue)}
+/* news */
+.nl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.feed{list-style:none;margin:0;padding:8px 28px;background:var(--card);border-radius:36px;border:1.5px solid var(--line)}
+.feed li+li{border-top:1px solid var(--line)}
+.feed a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 0;text-decoration:none;font-size:clamp(17px,1.5vw,19px);font-weight:600}
+.feed a:hover{color:var(--blue)}
+.feed i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--blue)}
+.feed i svg{width:18px;height:18px}
+.circ{background:var(--navy);color:#fff;border-radius:36px;padding:32px;display:flex;flex-direction:column;gap:14px;position:relative}
+.circ::after{content:"";position:absolute;left:48px;bottom:-12px;width:26px;height:26px;background:var(--navy);transform:rotate(45deg);border-radius:4px}
+.circ p{color:#c4d3f0}
+.circ .btn{align-self:start;margin-top:8px}
+/* scadenze */
+.due{background:var(--tint)}
+.dues{list-style:none;margin:0;padding:0 0 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.dc{background:var(--blue);color:#fff;border-radius:30px;padding:24px 22px 22px;position:relative;display:flex;flex-direction:column;gap:6px;min-height:230px}
+.dc::after{content:"";position:absolute;left:50%;bottom:-11px;width:24px;height:24px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:4px}
+.dc:first-child{background:var(--navy);transform:translateY(-12px)}
+.dc:first-child::before{content:"";position:absolute;left:50%;top:-11px;width:24px;height:24px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:4px}
+.dc small{font-size:14px;font-weight:700;opacity:.85}
+.dc .dd{font-size:clamp(54px,6vw,76px);font-weight:800;line-height:.9;letter-spacing:-.04em;display:flex;align-items:flex-start;gap:6px}
+.dc .dd sup{font-size:16px;font-weight:700;letter-spacing:0;margin-top:8px;text-transform:lowercase}
+.dc b{font-size:18px}
+.dc .c{margin-top:auto;align-self:start;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:#ffffff26;white-space:nowrap}
+.dc:first-child .c{background:var(--gold);color:var(--navy)}
+.due .note{color:var(--soft);font-size:14px;margin-top:20px}
+/* contatti */
+.where{padding-bottom:0}
+.cbox{background:var(--navy);color:#fff;border-radius:48px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px)}
+.cbox h2 b{color:var(--gold)}
+.info{display:grid;gap:16px;margin-top:30px}
+.info div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.info i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#ffffff1a}
+.info i svg{width:20px;height:20px}
+.info small{display:block;color:#9fb2d4;font-size:14px}
+.info dd{margin:0;overflow-wrap:anywhere}.info a{text-decoration:none;font-weight:600}.info a:hover{color:var(--gold)}
+.open{display:inline-block;margin-left:6px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:#ffffff1f;white-space:nowrap}
+.open.on{background:#1e8a5a}
+form{background:#fff;color:#061f3d;border-radius:36px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;align-self:start}
+form h3{font-size:26px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,textarea,select{font:16px/1.4 Figtree,sans-serif;padding:13px 16px;border:1.5px solid #c9d5e6;border-radius:16px;background:#f7f9fd;color:#061f3d;width:100%}
+textarea{min-height:110px;resize:vertical}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
+.ck input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#1d5cff}
+.ok{display:none;padding:14px 16px;border-radius:16px;background:#e7eeff;font-weight:600}
+.ok.on{display:block}
+.town{display:block;width:100%;height:clamp(150px,20vw,260px)}
+.where{padding-bottom:clamp(40px,6vw,80px)}
+footer{background:var(--navy);color:#a9b9d4;font-size:14px}
+footer.band{padding-block:44px}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.flogo{width:170px;height:auto}
+.fn{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+/* cedolino realistico */
+.slip{background:#fff;color:#0f2238;border-radius:22px;border:1.5px solid #dfe6f1;padding:clamp(14px,2vw,22px);font-size:13px;line-height:1.35}
+.ready .slip{animation:out 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes out{from{transform:translateY(-24px);opacity:0}to{transform:none;opacity:1}}
+.sh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid #0f2238}
+.sh b{display:block;font-size:15px}
+.sh span{color:#5b6c84}
+.sp{text-align:right}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-bottom:1px solid #dfe6f1}
+.sg div{padding:8px 8px 8px 0;border-bottom:1px dashed #e4eaf3}
+.sg dt{color:#5b6c84;font-size:13px}
+.sg dd{margin:0;font-weight:700;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+.vt{width:100%;border-collapse:collapse;margin-top:8px}
+.vt th{font-size:13px;font-weight:700;color:#5b6c84;text-align:left;padding:6px 6px 6px 0;border-bottom:1px solid #c9d4e4;background:none}
+.vt td{padding:7px 6px 7px 0;border-bottom:1px solid #eef2f7;vertical-align:top}
+.vt td.hx,.vt .r{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vt .r{text-align:right}
+.ready .vt tbody tr{animation:ln .4s both}
+.vt tbody tr:nth-child(1){animation-delay:.45s}.vt tbody tr:nth-child(2){animation-delay:.55s}.vt tbody tr:nth-child(3){animation-delay:.65s}.vt tbody tr:nth-child(4){animation-delay:.75s}.vt tbody tr:nth-child(5){animation-delay:.85s}.vt tbody tr:nth-child(6){animation-delay:.95s}
+.fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px;padding:8px 10px;background:#f3f6fb;border-radius:12px}
+.fs span,.tot span{display:block;color:#5b6c84;font-size:13px}
+.fs b,.tot b{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin-top:10px;align-items:stretch}
+.tot div{padding:10px 12px;border:1.5px solid #dfe6f1;border-radius:14px}
+.tot .nt{background:var(--blue);border-color:var(--blue);color:#fff}
+.tot .nt span{color:#d6e2ff}
+.tot .nt b{font-size:clamp(20px,2.2vw,26px)}
+.sf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:10px;color:#5b6c84;font-size:13px}
+.frame .note{color:#5b6c84;margin:10px 4px 0}
+/* telefono */
+.app .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.app .lst{list-style:none;margin:28px 0 32px;padding:0;display:grid;gap:14px}
+.app .lst li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.app .lst i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--tint);color:var(--blue)}
+.app .lst i svg{width:22px;height:22px}
+.app .lst b{display:block}
+.app .lst span{color:var(--soft);font-size:16px}
+.phones{position:relative;display:flex;justify-content:center;gap:clamp(14px,2vw,28px);min-height:600px;padding-block:10px}
+.phn{width:min(290px,74vw);aspect-ratio:9/19.3;background:#0a0f1a;border-radius:46px;padding:10px;box-shadow:0 50px 80px -40px #0b3fd088,inset 0 0 0 2px #2a3142;position:relative;flex:none}
+.phn .scr{height:100%;border-radius:37px;overflow:hidden;display:flex;flex-direction:column;background:#eef2f8;color:#0f2238;font-size:13.5px;position:relative}
+.phn .isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#0a0f1a;z-index:3}
+.phn:nth-child(1){transform:rotate(-3deg);z-index:2}
+.phn:nth-child(2){transform:rotate(3deg) translateY(48px)}
+.sb{display:flex;justify-content:space-between;padding:14px 26px 6px;font-weight:700;font-size:13px}
+.ch{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:#fff;border-bottom:1px solid #e3e9f2}
+.ch .a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy);font-weight:800;font-size:14px}
+.ch b{display:block;font-size:15px}
+.ch small{color:#1e8a5a;font-size:13px}
+.msgs{flex:1;display:flex;flex-direction:column;gap:8px;padding:12px 10px;overflow:hidden;justify-content:flex-end}
+.m{max-width:84%;padding:8px 11px 6px;border-radius:16px;line-height:1.35;box-shadow:0 1px 1px #0000000d}
+.m.in{background:#fff;align-self:flex-start;border-bottom-left-radius:5px}
+.m.out{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.m time{display:block;text-align:right;font-size:13px;opacity:.65;margin-top:2px}
+.att{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;background:#00000010;margin-bottom:4px;font-weight:600;overflow-wrap:anywhere}
+.m.out .att{background:#ffffff26}
+.att svg{width:22px;height:22px;flex:none}
+.typ{align-self:flex-start;background:#fff;border-radius:16px;padding:10px 14px;display:flex;gap:4px}
+.typ i{width:7px;height:7px;border-radius:50%;background:#9aa7ba;animation:dot 1.2s infinite}
+.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.cin{display:flex;gap:8px;align-items:center;padding:8px 10px 18px;background:#fff}
+.cin span{flex:1;padding:9px 14px;border-radius:999px;background:#eef2f8;color:#8090a6}
+.cin i{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff}
+.cin i svg{width:18px;height:18px}
+.anim .m,.anim .typ{opacity:0;transform:translateY(10px)}
+.anim.play .m,.anim.play .typ{animation:pop .4s ease forwards}
+.anim.play .m:nth-child(1){animation-delay:.1s}.anim.play .m:nth-child(2){animation-delay:.8s}.anim.play .m:nth-child(3){animation-delay:1.6s}.anim.play .m:nth-child(4){animation-delay:2.4s}.anim.play .typ{animation-delay:3.1s}
+.ah2{padding:6px 18px 12px}
+.ah2 small{color:#5b6c84;font-size:13px}
+.ah2 h4{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
+.nc{margin:0 10px 10px;background:var(--blue);color:#fff;border-radius:22px;padding:16px}
+.nc small{opacity:.85;font-size:13px}
+.nc b{display:block;font-size:28px;letter-spacing:-.02em;margin:2px 0 10px}
+.nc span{display:inline-block;background:#fff;color:var(--navy);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
+.nl2{list-style:none;margin:0 10px;padding:0;display:grid;gap:8px}
+.nl2 li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 12px}
+.nl2 i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#e7eeff;color:var(--blue)}
+.nl2 i svg{width:18px;height:18px}
+.nl2 b{display:block;font-size:14px;line-height:1.25}
+.nl2 small{color:#5b6c84;font-size:13px}
+.tbar{margin-top:auto;display:flex;justify-content:space-around;padding:10px 0 18px;background:#fff;color:#8090a6;font-size:13px;font-weight:600}
+.tbar span:first-child{color:var(--blue)}
+/* calcolatore */
+.calc{background:var(--navy);color:#fff}
+.calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.calc .lede2{color:#c4d3f0;margin-top:18px;max-width:30em}
+.cbx{background:#fff;color:#061f3d;border-radius:40px;padding:clamp(22px,3.5vw,40px);display:grid;gap:20px}
+.cbx label{font-size:15px}
+.rv{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rv output{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;font-size:18px;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;padding:0;border:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--blue) var(--p,40%),#e3e9f4 var(--p,40%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:#e3e9f4}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--blue)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--blue);margin-top:-10px;box-shadow:0 4px 10px #0b3fd040}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.seg{display:flex;gap:6px;background:#eef2f8;padding:5px;border-radius:999px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;font:700 15px Figtree,sans-serif;color:#061f3d;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px #061f3d1f;color:var(--blue)}
+.res{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #e3e9f4}
+.res span{color:#4b5f7a;font-weight:600}
+.res b{font-size:clamp(36px,4.6vw,54px);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.res small{display:block;color:#4b5f7a;font-size:14px;text-align:right}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:3px}
+.bar i{display:block;height:100%;transition:width .3s}
+.lg3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;font-size:15px}
+.lg3 div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.lg3 i{width:12px;height:12px;border-radius:4px}
+.lg3 b{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;white-space:nowrap;font-size:14px}
+.cbx .note{margin:0}
+/* inizio + faq */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{background:var(--card);border:1.5px solid var(--line);border-radius:32px;padding:28px;display:grid;gap:10px;align-content:start;position:relative}
+.steps li::before{counter-increment:s;content:"Passo " counter(s);font-weight:800;color:var(--blue);font-size:15px}
+.steps p{color:var(--soft)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.faq .wrap>div:first-child p{color:var(--soft);margin-top:16px}
+.qa{display:grid;gap:10px}
+.qa details{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:0 24px}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-weight:700;font-size:18px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:30px;height:30px;border-radius:10px;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5v10M5 10h10' stroke='%231d5cff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .2s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa details p{padding:0 0 20px;color:var(--soft)}
+/* barra mobile + skip */
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;font-weight:700}
+.skip:focus{top:12px}
+.mbar{display:none}
+.err{color:#c62828;font-weight:600;font-size:14px}
+/* circolari */
+.cv{background:var(--tint);min-height:calc(100svh - 72px);padding-top:clamp(24px,3vw,44px)}
+.login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1000px;margin:0 auto}
+.lg1{background:var(--navy);color:#fff;border-radius:44px;padding:clamp(30px,4.5vw,56px);margin-right:-44px;padding-right:calc(clamp(30px,4.5vw,56px) + 44px);display:flex;flex-direction:column;gap:18px}
+.lg1 .badge{background:var(--gold);color:var(--navy);margin-bottom:8px}
+.lg1 h2{font-size:clamp(32px,3.8vw,46px)}
+.lg1 p{color:#c4d3f0}
+.lg2{background:var(--card);border-radius:44px;padding:clamp(26px,4vw,48px);position:relative;z-index:1;display:grid;gap:16px;align-content:start;box-shadow:0 30px 60px -40px #0b3fd066;color:var(--ink)}
+.lg2 h3{font-size:26px}
+.lg2 input{background:var(--tint);color:var(--ink);border-color:var(--line)}
+.lg2 .sm{font-size:14px;color:var(--soft)}
+.lg2 .sm a{font-weight:700;color:var(--blue);text-decoration:none}
+.bk{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--blue);min-height:44px;margin-bottom:12px}
+.bk svg{width:18px;height:18px}
+.ah{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.ah p{color:var(--soft);margin-top:10px}
+.user{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.user span{font-weight:700}
+.user .btn{min-height:42px;padding:0 16px;font-size:14px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.tools .tabs{margin:0}
+.srch{flex:1 1 260px;position:relative}
+.srch input{padding-left:46px;border-radius:999px;background:var(--card);color:var(--ink);border-color:var(--line);min-height:48px}
+.srch svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--soft)}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cl a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:22px;align-items:center;padding:20px 24px;background:var(--card);border-radius:28px;text-decoration:none;border:1.5px solid transparent;transition:border-color .15s}
+.cl a:hover{border-color:var(--blue)}
+.cn{font-weight:800;font-size:15px;color:var(--blue);white-space:nowrap}
+.cn small{display:block;font-weight:500;color:var(--soft);font-size:14px}
+.ct b{display:block;font-size:18px;line-height:1.3}
+.ct span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.chip{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--tint);white-space:nowrap}
+.new{background:var(--gold);color:var(--navy)}
+.empty{padding:40px;text-align:center;background:var(--card);border-radius:28px;color:var(--soft)}
+.cd{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.doc{background:var(--card);border-radius:44px;padding:clamp(26px,4.5vw,60px)}
+.dm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.doc h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:24px}
+.doc p{font-size:18px;line-height:1.65;max-width:62ch;margin-bottom:18px}
+.doc h3{font-size:20px;margin:28px 0 12px}
+.doc ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:62ch}
+.doc li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:17px}
+.doc li svg{width:20px;height:20px;margin-top:3px;color:var(--blue)}
+.side{display:grid;gap:16px;position:sticky;top:96px}
+.ask{background:var(--navy);color:#fff;border-radius:32px;padding:26px;display:grid;gap:12px}
+.ask p{color:#c4d3f0;font-size:16px}
+.ask .btn{justify-self:start}
+.pn{display:grid;gap:10px}
+.pn a{display:block;padding:16px 20px;background:var(--card);border-radius:22px;text-decoration:none;font-weight:700;font-size:15px}
+.pn a small{display:block;color:var(--soft);font-weight:500}
+.pn a:hover{color:var(--blue)}
+.demo{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:900px){.login,.cd{grid-template-columns:minmax(0,1fr)}.lg1{margin:0 0 -44px;padding-right:clamp(30px,4.5vw,56px);padding-bottom:calc(clamp(30px,4.5vw,56px) + 44px)}.side{position:static}}
+@media(max-width:600px){.lg1,.lg2,.doc{border-radius:32px}.cl a{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 20px}.cl .chip{justify-self:start}}
+@media(max-width:1060px){.links>a:not(.btn){display:none}#mb{display:grid;place-items:center}.links.on{position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;padding:8px max(5vw,16px) 20px;gap:0;border-bottom:1px solid var(--line)}.links.on>a:not(.btn){display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}.links.on .btn{margin-top:14px}}
+@media(max-width:900px){.stage,.about .wrap,.nl,.cbox,.panel{grid-template-columns:minmax(0,1fr)}.say{margin:0 0 -50px;padding-right:clamp(30px,4.5vw,60px);padding-bottom:calc(clamp(30px,4.5vw,60px) + 50px)}.frame{margin-inline:clamp(0px,4vw,40px)}.pl{margin:0 0 -44px;padding-right:clamp(28px,4vw,52px);padding-bottom:calc(clamp(28px,4vw,52px) + 44px)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .card:last-child{grid-column:1/-1}.dues{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.dc:first-child{transform:none}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links .btn{display:none}.links.on .btn{display:flex}.say,.frame,.blk,.pl,.pr,.cbox{border-radius:32px}.who{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.who div:last-child{display:none}.cards,.pr ul,.fr{grid-template-columns:minmax(0,1fr)}.dues{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 12px}.dc{min-height:200px;padding:20px 16px;border-radius:24px}.dc b{font-size:16px}.feed{padding:4px 20px}.feed a{grid-template-columns:minmax(0,1fr)}.feed i{display:none}.frame .badge{right:22px;width:54px;height:54px;top:-34px}.contacts a[href^=mailto]{display:none}}
+@media(max-width:900px){.app .wrap,.calc .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.phn:nth-child(2){display:none}.phn:nth-child(1){transform:none}}
+@media(max-width:600px){.sp{text-align:left}.sg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hx{display:none}.fs{grid-template-columns:repeat(3,minmax(0,1fr))}.tot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tot .nt{grid-column:1/-1}.phones{min-height:0;flex-direction:column;align-items:center}.phn:nth-child(1){transform:none}.phn:nth-child(2){display:none}.lg3{grid-template-columns:minmax(0,1fr)}.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:40;gap:8px;padding:8px;background:var(--navy);border-radius:999px;box-shadow:0 20px 40px -10px #061f3d88;transform:translateY(140%);transition:transform .3s}.mbar.on{transform:none}.mbar a{flex:1}footer{padding-bottom:96px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.anim .m,.anim .typ{opacity:1;transform:none}html{scroll-behavior:auto}.bub{display:none}.ilogo{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#site">Vai al contenuto</a>
+<div id="intro" role="presentation">
+  <div class="bub"><span>Paghe.</span><span>Contratti.</span><span>Tutto <b>in ordine.</b></span></div>
+  <div class="ilogo"><img src="logo.png" alt="Studio Associato Caroli" width="720" height="419"></div>
+  <button id="skip" type="button">Salta</button>
+</div>
+
+<div class="top"><div class="nv">
+  <a class="logo" href="#home"><span class="mk"><img src="mark-white.png" alt="" width="240" height="138"></span>Studio Associato Caroli</a>
+  <nav class="links" id="links">
+    <a href="#studio">Lo studio</a><a href="#servizi">Servizi</a><a href="#calcola">Costo dipendente</a><a href="#news">News</a><a href="#circolari">Circolari</a><a href="#contatti">Contatti</a>
+    <a class="btn b" href="https://www.tcdesk.it/">Area clienti</a>
+  </nav>
+  <button id="mb" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
+</div></div>
+
+<main id="site" tabindex="-1">
+<header class="hero band" id="home"><div class="wrap">
+  <div class="stage">
+    <div class="say">
+      <h1>Paghe in ordine, <b>ogni mese, dagli anni ’60.</b></h1>
+      <p class="lede">Consulenza del lavoro, fiscale e societaria in centro a Lugo. Un professionista di riferimento che ti risponde, non un centralino.</p>
+      <div class="cta"><a class="btn w" href="#contatti">Prendi appuntamento</a><a class="btn o" href="https://www.tcdesk.it/">Area clienti</a></div>
+    </div>
+    <div class="frame" aria-label="Esempio di cedolino paga">
+      <span class="badge"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h12l6 6v18H8z"/><path d="M13 16h8M13 21h8M13 11h3"/></svg></span>
+      <div class="slip">
+        <div class="sh"><div><b>Bar Centrale di Bianchi M. &amp; C. snc</b><span>Via Mazzini 12, 48022 Lugo (RA)</span></div><div class="sp"><b>Cedolino paga</b><span>Novembre 2026</span></div></div>
+        <dl class="sg">
+          <div><dt>Dipendente</dt><dd>ROSSI GIULIA</dd></div>
+          <div><dt>Matricola</dt><dd>0007</dd></div>
+          <div class="hx"><dt>Codice fiscale</dt><dd>RSSGLI90A41E730X</dd></div>
+          <div><dt>Qualifica</dt><dd>Impiegata 4° liv.</dd></div>
+          <div class="hx"><dt>CCNL</dt><dd>Terziario</dd></div>
+          <div><dt>Ore lavorate</dt><dd>168,00</dd></div>
+        </dl>
+        <div class="tw"><table class="vt">
+          <thead><tr><th class="hx">Codice</th><th>Voce</th><th class="r">Competenze</th><th class="r">Trattenute</th></tr></thead>
+          <tbody>
+            <tr><td class="hx">Z00001</td><td>Retribuzione ordinaria</td><td class="r">2.080,00</td><td></td></tr>
+            <tr><td class="hx">Z00010</td><td>Scatti di anzianità</td><td class="r">20,00</td><td></td></tr>
+            <tr><td class="hx">F02000</td><td>Contributo IVS 9,19%</td><td></td><td class="r">192,99</td></tr>
+            <tr><td class="hx">F02500</td><td>Ritenute IRPEF</td><td></td><td class="r">157,09</td></tr>
+            <tr><td class="hx">F09110</td><td>Addizionale regionale</td><td></td><td class="r">25,10</td></tr>
+            <tr><td class="hx">F09130</td><td>Addizionale comunale</td><td></td><td class="r">8,20</td></tr>
+          </tbody>
+        </table></div>
+        <div class="fs">
+          <div><span>Imponibile IRPEF</span><b>1.907,01</b></div>
+          <div><span>IRPEF lorda</span><b>438,61</b></div>
+          <div><span>Detrazioni</span><b>281,52</b></div>
+          <div class="hx"><span>TFR del mese</span><b>155,56</b></div>
+        </div>
+        <div class="tot">
+          <div><span>Competenze</span><b>2.100,00</b></div>
+          <div><span>Trattenute</span><b>383,38</b></div>
+          <div class="nt"><span>Netto in busta</span><b>€ 1.716,62</b></div>
+        </div>
+        <div class="sf"><span>Ferie residue 12,50 gg</span><span>Permessi residui 32,00 h</span><span>Elaborato da Studio Associato Caroli</span></div>
+      </div>
+      <p class="note">Cedolino di esempio: azienda e dipendente sono inventati.</p>
+    </div>
+  </div>
+  <div class="contacts">
+    <a href="tel:+39054534188"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>0545 34188</a>
+    <a href="mailto:studio@studioassociatocaroli.it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>studio@studioassociatocaroli.it</a>
+    <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>Corso Matteotti 2/1, Lugo</span>
+  </div>
+</div></header>
+
+<section class="about band" id="studio"><div class="wrap">
+  <div class="blk">
+    <span class="badge"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28h22M8 28V13l8-6 8 6v15M13 28v-7h6v7"/></svg></span>
+    <h2>Uno studio di Lugo, <b>da sessant’anni.</b></h2>
+    <p>Lo Studio Associato Caroli nasce negli anni ’60 dal lavoro della fondatrice, Antonietta Caroli. Oggi segue la consulenza amministrativa, fiscale, tributaria, societaria, commerciale e del lavoro, con numerosi collaboratori e una rete di professionisti iscritti agli ordini.</p>
+  </div>
+  <div class="pills">
+    <div class="pill"><span class="badge"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="11" r="5"/><path d="M6 27c1.5-6 5.5-8 10-8s8.5 2 10 8"/></svg></span><div><b>Un professionista di riferimento</b><p>Sai sempre a chi rivolgerti, e ricevi risposte su misura.</p></div></div>
+    <div class="pill"><span class="badge"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h20v14H13l-6 5v-5H6z"/><path d="M11 14h10"/></svg></span><div><b>Sempre aggiornato</b><p>Circolari periodiche su fisco, lavoro e adempimenti di legge.</p></div></div>
+    <div class="pill"><span class="badge"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="15" rx="3"/><path d="M11 27h10M16 22v5"/></svg></span><div><b>Documenti sempre a portata</b><p>Un’area riservata online per cedolini e pratiche.</p></div></div>
+  </div>
+</div></section>
+
+<section class="svc band" id="servizi"><div class="wrap">
+  <div class="head"><h2>Cosa facciamo, <b>per davvero.</b></h2><p>Dalla busta paga al bilancio, tutto quello che serve a un’impresa e a chi ci lavora.</p></div>
+  <div class="tabs" role="tablist" id="st"></div>
+  <div class="panel" role="tabpanel" id="sp"></div>
+</div></section>
+
+<section class="app band" id="telefono"><div class="wrap">
+  <div>
+    <h2>Lo studio, <b>anche sul telefono.</b></h2>
+    <ul class="lst">
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H10l-5 4z"/></svg></i><div><b>Una chat con chi ti segue</b><span>Una domanda veloce su un’assunzione o un contratto? Scrivi, e ti risponde il tuo professionista.</span></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></i><div><b>Cedolini e documenti in tasca</b><span>Buste paga, F24 e contratti nell’area clienti, consultabili quando vuoi.</span></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/></svg></i><div><b>Promemoria delle scadenze</b><span>Un avviso prima di ogni pagamento, con l’importo già calcolato.</span></div></li>
+    </ul>
+    <a class="btn b" href="#contatti">Scrivi allo studio</a>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="phn"><div class="scr anim" id="chat"><span class="isl"></span>
+      <div class="sb"><span>9:41</span><span>5G</span></div>
+      <div class="ch"><span class="a">TN</span><div><b>Tiziana, Studio Caroli</b><small>online</small></div></div>
+      <div class="msgs">
+        <div class="m out">Buongiorno Tiziana, lunedì assumo una cameriera part-time. Cosa vi serve?<time>9:12</time></div>
+        <div class="m in">Buongiorno Marco! Mi servono documento, codice fiscale, IBAN e orario. La comunicazione al Centro per l’impiego la facciamo noi.<time>9:14</time></div>
+        <div class="m out"><span class="att"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>documenti.pdf</span>Ecco tutto<time>9:20</time></div>
+        <div class="m in"><span class="att"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>Contratto_Giulia.pdf</span>Ricevuto, grazie. Il contratto è pronto da firmare.<time>9:41</time></div>
+        <div class="typ"><i></i><i></i><i></i></div>
+      </div>
+      <div class="cin"><span>Messaggio</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+    </div></div>
+    <div class="phn"><div class="scr"><span class="isl"></span>
+      <div class="sb"><span>9:41</span><span>5G</span></div>
+      <div class="ah2"><small>Buongiorno, Marco</small><h4>Area clienti</h4></div>
+      <div class="nc"><small>Cedolini di novembre</small><b>3 pronti</b><span>Apri i cedolini</span></div>
+      <ul class="nl2">
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><div><b>F24 in scadenza il 16 dicembre</b><small>Importo calcolato dallo studio</small></div></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></i><div><b>Contratto di Giulia Bianchi</b><small>Da firmare</small></div></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H10l-5 4z"/></svg></i><div><b>Nuova circolare: tredicesima 2026</b><small>20 novembre</small></div></li>
+      </ul>
+      <div class="tbar"><span>Home</span><span>Documenti</span><span>Scadenze</span><span>Chat</span></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="calc band" id="calcola"><div class="wrap">
+  <div>
+    <h2>Quanto costa <b>un dipendente?</b></h2>
+    <p class="lede2">Prima di assumere, fai una stima del costo annuo per l’azienda. Per il calcolo preciso sul tuo contratto, chiedi allo studio.</p>
+    <div class="cta"><a class="btn w" href="#contatti" id="ask">Chiedi un calcolo preciso</a></div>
+  </div>
+  <form class="cbx" id="cx" onsubmit="return false">
+    <div><div class="rv"><label for="ral">Retribuzione annua lorda</label><output id="ralv" for="ral"></output></div><input id="ral" type="range" min="15000" max="60000" step="500" value="26000"></div>
+    <div><div class="rv"><label id="mlb">Mensilità</label></div><div class="seg" role="group" aria-labelledby="mlb" id="ml"><button type="button" aria-pressed="true" data-v="13">13 mensilità</button><button type="button" aria-pressed="false" data-v="14">14 mensilità</button></div></div>
+    <div class="res"><span>Costo annuo stimato</span><div><b id="tot"></b><small id="mon"></small></div></div>
+    <div class="bar" id="bar"></div>
+    <div class="lg3" id="lg"></div>
+    <p class="note">Stima indicativa con contributi a carico azienda di circa il 30%: il costo reale cambia con contratto, settore e agevolazioni.</p>
+  </form>
+</div></section>
+
+<section class="team band" id="soci"><div class="wrap">
+  <div class="head"><h2>Parli con persone, <b>non con un centralino.</b></h2><p>I soci titolari seguono lo studio ogni giorno, insieme ai collaboratori.</p></div>
+  <div class="cards">
+    <div class="card"><div class="av">FM</div><h3>Francesco Montanari</h3><small>Socio titolare</small><a href="mailto:fmontanari@studioassociatocaroli.it">fmontanari@studioassociatocaroli.it</a></div>
+    <div class="card"><div class="av">TN</div><h3>Tiziana Nanni</h3><small>Socia titolare, consulente del lavoro</small><a href="mailto:tizianananni@studioassociatocaroli.it">tizianananni@studioassociatocaroli.it</a></div>
+    <div class="card"><div class="av">SC</div><h3>Segreteria</h3><small>Appuntamenti, documenti, informazioni</small><a href="mailto:studio@studioassociatocaroli.it">studio@studioassociatocaroli.it</a></div>
+  </div>
+</div></section>
+
+<section class="news band" id="news"><div class="wrap">
+  <div class="head"><h2>News <b>dal mondo del lavoro</b></h2><div class="tabs" role="tablist" id="nt" style="margin:0"></div></div>
+  <div class="nl">
+    <ul class="feed" id="feed"></ul>
+    <div class="circ">
+      <span class="badge" style="background:var(--gold);color:var(--navy)"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14v-3a5 5 0 0110 0v3"/></svg></span>
+      <h3>Circolari dello studio</h3>
+      <p>Gli aggiornamenti riservati ai clienti su fisco, lavoro e adempimenti.</p>
+      <a class="btn w" href="#circolari">Accedi alle circolari</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="due band" id="scadenze"><div class="wrap">
+  <div class="head"><h2>Le prossime scadenze, <b>ci pensiamo noi.</b></h2><p>Le date che un datore di lavoro non può mancare, seguite dallo studio al posto tuo.</p></div>
+  <ul class="dues" id="list"></ul>
+  <p class="note">Date ordinarie: possono slittare per festivi o proroghe.</p>
+</div></section>
+
+<section class="start band" id="inizia"><div class="wrap">
+  <div class="head"><h2>Diventare clienti <b>è semplice.</b></h2><p>Che tu stia aprendo un’attività o cambiando consulente, il percorso è lo stesso.</p></div>
+  <ol class="steps">
+    <li><h3>Ci contatti</h3><p>Chiama, scrivi o compila il modulo: fissiamo un appuntamento in studio a Lugo.</p></li>
+    <li><h3>Ci conosciamo</h3><p>Analizziamo la tua situazione, i dipendenti, i contratti e le scadenze in corso.</p></li>
+    <li><h3>Ci pensiamo noi</h3><p>Da quel momento paghe, adempimenti e scadenze li segue lo studio, con un referente fisso.</p></li>
+  </ol>
+</div></section>
+
+<section class="faq band" id="domande"><div class="wrap">
+  <div><h2>Domande <b>frequenti</b></h2><p>Non trovi la risposta? Chiama lo 0545 34188.</p></div>
+  <div class="qa">
+    <details open><summary>Cosa serve per assumere un dipendente?</summary><p>Documento d’identità e codice fiscale del lavoratore, IBAN, tipo di contratto, orario e data di inizio. La comunicazione obbligatoria di assunzione va inviata entro il giorno precedente l’inizio del lavoro: se ce lo dici per tempo, la prepariamo noi.</p></details>
+    <details><summary>Posso vedere i cedolini online?</summary><p>Sì. Tramite l’area clienti puoi consultare buste paga, F24 e documenti dello studio quando vuoi, anche dal telefono.</p></details>
+    <details><summary>Seguite solo aziende con dipendenti?</summary><p>No. Lo studio segue anche professionisti, lavoratori autonomi e privati per dichiarazioni dei redditi, contabilità e consulenza fiscale.</p></details>
+    <details><summary>Voglio cambiare consulente del lavoro: come funziona?</summary><p>Fissiamo un incontro, raccogliamo la documentazione dell’anno in corso e organizziamo il passaggio in modo che paghe e scadenze non si interrompano.</p></details>
+    <details><summary>Ricevo aggiornamenti sulle novità di legge?</summary><p>Sì, lo studio invia periodicamente circolari su fisco, lavoro e adempimenti, consultabili anche nella sezione Circolari del sito.</p></details>
+  </div>
+</div></section>
+
+<section class="where band" id="contatti"><div class="wrap">
+  <div class="cbox">
+    <div>
+      <h2>Fissa un appuntamento <b>in centro a Lugo.</b></h2>
+      <dl class="info">
+        <div><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg></i><dd><small>Indirizzo</small>Corso Matteotti 2/1, 48022 Lugo (RA)</dd></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><dd><small>Orari, su appuntamento</small>Lun–Ven 9:00–13:00, 14:00–17:30 <span class="open" id="op"></span></dd></div>
+        <div><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg></i><dd><small>Telefono, fax 0545 34522</small><a href="tel:+39054534188">0545 34188</a></dd></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></i><dd><small>Email</small><a href="mailto:studio@studioassociatocaroli.it">studio@studioassociatocaroli.it</a></dd></div>
+      </dl>
+    </div>
+    <form id="f" novalidate>
+      <h3>Scrivi allo studio</h3>
+      <div class="fr">
+        <label for="n">Nome e cognome<input id="n" required autocomplete="name"></label>
+        <label for="e">Email<input id="e" type="email" required autocomplete="email"></label>
+      </div>
+      <label for="o">Argomento<select id="o"><option>Paghe e personale</option><option>Fisco e dichiarazioni</option><option>Contratti</option><option>Contabilità e bilancio</option><option>Altro</option></select></label>
+      <label for="m">Messaggio<textarea id="m" required></textarea></label>
+      <label class="ck" for="pv"><input id="pv" type="checkbox" required>Acconsento al trattamento dei miei dati personali</label>
+      <button class="btn b" type="submit">Invia messaggio</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</div>
+</section>
+<svg class="town" id="town" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-label="Il Pavaglione di Lugo"></svg>
+</main>
+<section id="cv" class="cv band" hidden></section>
+
+<footer class="band"><div class="wrap">
+  <img class="flogo" src="logo-white.png" alt="Studio Associato Caroli" width="720" height="419">
+  <nav class="fn" aria-label="Piè di pagina"><a href="#studio">Lo studio</a><a href="#servizi">Servizi</a><a href="#news">News</a><a href="#circolari">Circolari</a><a href="https://www.tcdesk.it/">Area clienti</a><a href="https://privacy.teleconsul.it/home/tcweb">Privacy</a></nav>
+  <span>Studio Associato Caroli di Montanari F. e Nanni T.<br>P.IVA 01289640391, Corso Matteotti 2/1, Lugo (RA)</span>
+</div></footer>
+<div class="mbar" id="mbar"><a class="btn w" href="tel:+39054534188">Chiama</a><a class="btn b" href="#contatti">Scrivi</a></div>
+
+<script>
+{
+const intro=document.getElementById('intro');
+const ready=()=>document.body.classList.add('ready');
+let seen=false;try{seen=sessionStorage.getItem('caroli-intro2')==='1'}catch(e){}
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let done=false,tm;
+const leave=()=>{if(done)return;done=true;clearTimeout(tm);try{sessionStorage.setItem('caroli-intro2','1')}catch(e){}intro.classList.add('out');document.body.style.overflow='';setTimeout(ready,250);setTimeout(()=>intro.classList.add('gone'),850)};
+if(seen){intro.classList.add('gone');ready()}else{document.body.style.overflow='hidden';tm=setTimeout(leave,rm?900:2900);intro.addEventListener('click',leave);addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter')leave()})}
+
+const mb=document.getElementById('mb'),links=document.getElementById('links');
+mb.addEventListener('click',()=>{const o=links.classList.toggle('on');mb.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('on');mb.setAttribute('aria-expanded','false')}});
+
+const sv=p=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={
+lav:sv('<path d="M8 4h12l6 6v18H8z"/><path d="M13 16h8M13 21h8M13 11h3"/>'),
+fis:sv('<circle cx="16" cy="16" r="11"/><path d="M11 21l10-10"/><circle cx="11.5" cy="11.5" r="1.6"/><circle cx="20.5" cy="20.5" r="1.6"/>'),
+con:sv('<path d="M7 5h13l5 5v17H7z"/><path d="M11 22c3-4 5 2 8-2s3 1 4-1"/>'),
+gen:sv('<rect x="5" y="8" width="22" height="17" rx="3"/><path d="M5 14h22M10 20h6"/>'),
+bil:sv('<rect x="5" y="5" width="22" height="22" rx="4"/><path d="M11 21v-5M16 21v-10M21 21v-7"/>'),
+alt:sv('<circle cx="11" cy="12" r="4"/><circle cx="22" cy="12" r="4"/><path d="M4 26c1-5 4-7 7-7s6 2 7 7M15 26c1-5 4-7 7-7s6 2 7 7"/>')};
+const ck='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.5" stroke-width="1.6"/><path d="M6.5 10.2l2.3 2.3 4.7-5"/></svg>';
+const S=[
+['lav','Consulenza del lavoro','Tutta la gestione del personale, dalla busta paga al contenzioso, con gli enti previdenziali e assicurativi.',['Gestione del personale dipendente e autonomo','Elaborazione paghe','Adempimenti INPS, INAIL, ENASARCO, ENPALS, INPGI, fondi pensione, Cassa Edile','Relazioni industriali','Controversie individuali e collettive','Contenzioso contributivo','Ristrutturazione e riorganizzazione aziendale','Cassa integrazione e ammortizzatori sociali','Assistenza in accertamenti previdenziali e fiscali','Contratti di agenti e rappresentanti','Lavoro interinale']],
+['fis','Fiscale e tributaria','Assistenza fiscale a persone e imprese, con invio telematico diretto delle dichiarazioni.',['Assistenza fiscale a persone fisiche e imprese','Dichiarazioni annuali e periodiche, inoltro telematico','Contenzioso tributario','Operazioni straordinarie: affitto e cessione d’azienda']],
+['con','Contrattualistica','Redazione e adempimenti per i contratti che accompagnano la vita dell’impresa.',['Contratti di locazione','Trasferimento di aziende, rami e partecipazioni, con due diligence','Collaborazioni coordinate e continuative','Convenzioni e transazioni','Contratti di agenzia e rappresentanza','Procacciatori d’affari']],
+['gen','Servizi generali','La parte amministrativa di ogni giorno, seguita da chi conosce già la tua azienda.',['Contabilità generale','Pratiche presso gli uffici pubblici','Consulenze tecniche amministrativo-contabili','Circolari di aggiornamento fiscale e del lavoro']],
+['bil','Bilancio','Bilanci e documenti legali, con analisi pronte da presentare a banche e partner.',['Bilanci annuali, infrannuali e straordinari','Controllo legale dei conti','Documenti legali e adempimenti','Analisi e presentazioni a terzi']],
+['alt','Altri servizi','Una rete di professionisti esterni per le esigenze più specifiche.',['Servizi multiprofessionali con gruppi esterni','Sicurezza sul lavoro, D.Lgs 81/2008','Finanziamenti e rapporti con banche e leasing','Consulenza legale specialistica','Previdenza complementare per professionisti e autonomi','Marketing e organizzazione aziendale']]];
+const st=document.getElementById('st'),sp=document.getElementById('sp');
+const showS=i=>{const s=S[i];sp.innerHTML=`<div class="pl"><span class="badge">${I[s[0]]}</span><h3>${s[1]}</h3><p>${s[2]}</p><a class="btn w" href="#contatti">Chiedi una consulenza</a></div><div class="pr"><ul>${s[3].map(x=>`<li>${ck}<span>${x}</span></li>`).join('')}</ul></div>`;[...st.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i))};
+st.innerHTML=S.map((s,i)=>`<button class="tab" role="tab" type="button" data-i="${i}">${s[1]}</button>`).join('');
+st.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showS(+b.dataset.i)});
+showS(0);
+
+const B='http://www.studioassociatocaroli.eu/';
+const N={Lavoro:[['CCNL Federcasa: prosegue la trattativa per il rinnovo contrattuale','ccnl-federcasa-prosegue-la-trattativa-per-il-rinnovo-contrattuale'],['CCNL Impianti sportivi: i sindacati presentano la piattaforma unitaria','ccnl-impianti-sportivi-i-sindacati-presentano-la-piattaforma-unitaria'],['Lavoratori dello spettacolo: il riordino degli ammortizzatori sociali','lavoratori-dello-spettacolo-il-riordino-degli-ammortizzatori-sociali'],['CIRL Comunicazione imprese non artigiane Veneto: diffuse le tabelle retributive','cirl-comunicazione-imprese-non-artigiane-veneto-diffuse-le-tabelle-retributive']],
+Fisco:[['Credito d’imposta ZES Unica: condizioni per la modifica della localizzazione degli investimenti','credito-dimposta-zes-unica-condizioni-per-la-modifica-della-localizzazione-degli-investimenti'],['Regime impatriati e regime forfettario: la valenza del comportamento concludente','regime-impatriati-e-regime-forfettario-la-valenza-del-comportamento-concludente'],['IPT: chiarimenti MEF sulla gestione ordinaria delle società di noleggio','ipt-chiarimenti-mef-sulla-gestione-ordinaria-delle-societa-di-noleggio-e-sulla-destinazione-del-gettito'],['Credito d’imposta 2026 per le Fondazioni di origine bancaria','credito-dimposta-2026-per-le-fondazioni-di-origine-bancaria']],
+Previdenza:[['Domande per il cumulo dei periodi assicurativi: le indicazioni per la compilazione','domande-per-il-cumulo-dei-periodi-assicurativi-le-indicazioni-per-la-compilazione'],['Online l’ObisM 2026','online-lobism-2026'],['Accordo e Intesa amministrativa tra Italia e Moldavia: le domande di pensione','accordo-e-intesa-amministrativa-tra-italia-e-moldavia-le-domande-di-pensione'],['Gestione dipendenti pubblici: arrivano ulteriori chiarimenti','gestione-dipendenti-pubblici-arrivano-ulteriori-chiarimenti']]};
+const ar='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M8 5h7v7"/></svg>';
+const nt=document.getElementById('nt'),feed=document.getElementById('feed'),K=Object.keys(N);
+const showN=k=>{feed.innerHTML=N[k].map(n=>`<li><a href="${B+n[1]}/">${n[0]}<i>${ar}</i></a></li>`).join('');[...nt.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k))};
+nt.innerHTML=K.map(k=>`<button class="tab" role="tab" type="button" data-k="${k}">${k}</button>`).join('');
+nt.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showN(b.dataset.k)});
+showN('Lavoro');
+
+const now=new Date();now.setHours(0,0,0,0);
+const mesi=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const mesiL=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const next=(m,d)=>{let x=new Date(now.getFullYear(),m,d);if(x<now)x=new Date(now.getFullYear()+1,m,d);return x};
+const items=[];
+for(let k=0;k<3;k++){const x=new Date(now.getFullYear(),now.getMonth()+k,16);if(x>=now){const p=new Date(x.getFullYear(),x.getMonth()-1,1);items.push([x,'F24 contributi e ritenute','Paghe di '+mesiL[p.getMonth()]])}}
+for(let k=0;k<3;k++){const x=new Date(now.getFullYear(),now.getMonth()+k+1,0);if(x>=now){const p=new Date(x.getFullYear(),x.getMonth()-1,1);items.push([x,'Denuncia UniEmens','Retribuzioni di '+mesiL[p.getMonth()]])}}
+items.push([next(1,16),'Autoliquidazione INAIL','Premio annuale e rate']);
+items.push([next(2,16),'Certificazione Unica','Consegna ai dipendenti']);
+items.sort((a,b)=>a[0]-b[0]);
+const days=d=>{const n=Math.round((d-now)/864e5);return n===0?'Oggi':n===1?'Domani':'Tra '+n+' giorni'};
+document.getElementById('list').innerHTML=items.slice(0,4).map(i=>`<li class="dc"><small>${i[2]}</small><span class="dd">${i[0].getDate()}<sup>${mesi[i[0].getMonth()]} ${i[0].getFullYear()}</sup></span><b>${i[1]}</b><span class="c">${days(i[0])}</span></li>`).join('');
+
+const CV=document.getElementById('cv'),SITE=document.getElementById('site');
+const C=[
+{n:'14/2026',d:'20 novembre 2026',a:'Lavoro',t:'Tredicesima mensilità 2026: calcolo, tassazione e pagamento',s:'Come si calcola la tredicesima, quali assenze la riducono e quando va pagata.',b:['La tredicesima matura in dodicesimi per ogni mese di servizio. Le regole di dettaglio, come il trattamento di malattia, maternità e aspettative, dipendono dal contratto collettivo applicato.','Il pagamento avviene di norma con le retribuzioni di dicembre. Sull’importo si applicano i contributi previdenziali e la tassazione ordinaria, senza le detrazioni già riconosciute nei mesi precedenti.'],k:['Inviate allo studio entro il 10 dicembre le variazioni di presenze del mese','Segnalate assunzioni e cessazioni avvenute in corso d’anno','Verificate la liquidità per il doppio pagamento di dicembre']},
+{n:'13/2026',d:'10 novembre 2026',a:'Fisco',t:'Acconti di novembre: cosa versare e come ridurli',s:'Il secondo acconto delle imposte sui redditi e la scelta del metodo previsionale.',b:['Entro fine novembre si versa il secondo o unico acconto delle imposte sui redditi. Il calcolo parte di norma dal dato dell’anno precedente.','Chi prevede un reddito più basso può ridurre l’acconto con il metodo previsionale, ma un calcolo errato espone a sanzioni e interessi: va valutato con lo studio.'],k:['Controllate l’importo nel prospetto inviato dallo studio','Comunicate subito eventuali cali di fatturato rilevanti','Conservate la quietanza del modello F24']},
+{n:'12/2026',d:'28 ottobre 2026',a:'Adempimenti',t:'Autoliquidazione INAIL 2027: i dati da preparare',s:'Retribuzioni effettive e presunte, riduzioni e rateazione del premio.',b:['Ogni anno il datore di lavoro dichiara all’INAIL le retribuzioni dell’anno precedente e quelle presunte per l’anno in corso. Su questa base si calcolano regolazione e rata del nuovo premio.','Lo studio prepara la dichiarazione partendo dai dati paghe; restano da verificare le variazioni di attività e di rischio avvenute nell’anno.'],k:['Segnalate nuove attività o lavorazioni introdotte nel 2026','Indicate se volete rateizzare il premio','Comunicate interventi di sicurezza che possono dare diritto a riduzioni']},
+{n:'11/2026',d:'15 ottobre 2026',a:'Lavoro',t:'Ferie e permessi non goduti: le verifiche di fine anno',s:'Cosa controllare prima di chiudere l’anno per evitare contributi su ferie arretrate.',b:['Le ferie maturate vanno godute nei tempi previsti dalla legge e dal contratto. Se restano arretrate oltre i termini, possono generare contribuzione anche senza essere pagate.','Conviene pianificare per tempo la fruizione dei residui, soprattutto nei periodi di minore attività.'],k:['Chiedete allo studio il prospetto dei residui per dipendente','Programmate le ferie arretrate entro i termini','Valutate le chiusure collettive di fine anno']},
+{n:'10/2026',d:'30 settembre 2026',a:'Fisco',t:'Modello 730: rimborsi e trattenute in busta paga',s:'Come arrivano i conguagli del 730 e cosa succede in caso di cessazione.',b:['Il datore di lavoro, come sostituto d’imposta, esegue i conguagli del 730 nelle buste paga a partire dalla prima retribuzione utile dopo la comunicazione.','In caso di cessazione del rapporto prima del conguaglio, le somme vengono gestite secondo le indicazioni dell’Agenzia delle Entrate.'],k:['Controllate in busta le voci di rimborso o trattenuta','Segnalate eventuali rateazioni scelte dal dipendente','Conservate i prospetti di liquidazione ricevuti']},
+{n:'9/2026',d:'12 settembre 2026',a:'Lavoro',t:'Welfare aziendale e fringe benefit: come usarli bene',s:'Strumenti per premiare i dipendenti con un minore carico fiscale.',b:['Beni, servizi e rimborsi riconosciuti come welfare aziendale possono avere un trattamento fiscale e contributivo agevolato, entro i limiti stabiliti di anno in anno.','Per applicarli serve un regolamento o un accordo che definisca destinatari e criteri: lo studio può aiutarvi a predisporlo.'],k:['Verificate con lo studio i limiti in vigore per l’anno','Definite i destinatari con criteri oggettivi','Conservate la documentazione delle spese rimborsate']}];
+const ico=p=>`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const back=ico('<path d="M12 4l-6 6 6 6"/>'),chk=ico('<circle cx="10" cy="10" r="8.5" stroke-width="1.6"/><path d="M6.5 10.2l2.3 2.3 4.7-5"/>');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let user=null;try{user=sessionStorage.getItem('caroli-user')}catch(e){}
+let fa='Tutte',fq='';
+const vLogin=()=>{CV.innerHTML=`<a class="bk" href="#home">${back}Torna al sito</a><div class="login"><div class="lg1"><span class="badge">${sv('<rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14v-3a5 5 0 0110 0v3"/>')}</span><h2>Circolari <b>dello studio</b></h2><p>Aggiornamenti su lavoro, fisco e adempimenti, scritti dallo studio per i suoi clienti.</p></div><form class="lg2" id="lf"><h3>Accedi</h3><label for="lu">Nome utente<input id="lu" required autocomplete="username"></label><label for="lp">Password<input id="lp" type="password" required autocomplete="current-password"></label><button class="btn b" type="submit">Accedi alle circolari</button><p class="sm">Non hai le credenziali? Chiama lo <a href="tel:+39054534188">0545 34188</a> o scrivi a <a href="mailto:studio@studioassociatocaroli.it">studio@studioassociatocaroli.it</a>.</p></form></div><p class="demo">Accesso dimostrativo: qualsiasi nome utente e password.</p>`;
+document.getElementById('lf').addEventListener('submit',e=>{e.preventDefault();user=document.getElementById('lu').value.trim()||'Cliente';try{sessionStorage.setItem('caroli-user',user)}catch(e){}vList()})};
+const rows=()=>{const q=fq.toLowerCase();const r=C.filter(c=>(fa==='Tutte'||c.a===fa)&&(c.t+c.s+c.n).toLowerCase().includes(q));return r.length?r.map((c,i)=>`<li><a href="#circolare-${C.indexOf(c)}"><span class="cn">N. ${c.n}<small>${c.d}</small></span><span class="ct"><b>${c.t}</b><span>${c.s}</span></span><span class="chip${C.indexOf(c)<2?' new':''}">${C.indexOf(c)<2?'Nuova':c.a}</span></a></li>`).join(''):`<li class="empty">Nessuna circolare trovata per “${esc(fq)}”. Prova con un’altra parola o scegli “Tutte”.</li>`};
+const vList=()=>{if(!user)return vLogin();CV.innerHTML=`<a class="bk" href="#home">${back}Torna al sito</a><div class="ah"><div><h2>Circolari <b>dello studio</b></h2><p>Le circolari più recenti sono in cima.</p></div><div class="user"><span>Ciao, ${esc(user)}</span><button class="btn" type="button" id="lo">Esci</button></div></div><div class="tools"><div class="tabs" role="tablist" id="ca">${['Tutte','Lavoro','Fisco','Adempimenti'].map(a=>`<button class="tab" role="tab" type="button" aria-selected="${a===fa}" data-a="${a}">${a}</button>`).join('')}</div><label class="srch" for="cq"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Cerca</span>${ico('<circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/>')}<input id="cq" type="search" placeholder="Cerca tra le circolari" value="${esc(fq)}"></label></div><ul class="cl" id="cls">${rows()}</ul><p class="demo">Circolari di esempio.</p>`;
+document.getElementById('lo').addEventListener('click',()=>{user=null;try{sessionStorage.removeItem('caroli-user')}catch(e){}vLogin()});
+document.getElementById('ca').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;fa=b.dataset.a;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-selected',x===b));document.getElementById('cls').innerHTML=rows()});
+document.getElementById('cq').addEventListener('input',e=>{fq=e.target.value;document.getElementById('cls').innerHTML=rows()})};
+const vDoc=i=>{if(!user)return vLogin();const c=C[i];if(!c)return vList();const p=C[i-1],nx=C[i+1];
+CV.innerHTML=`<a class="bk" href="#circolari">${back}Tutte le circolari</a><div class="cd"><article class="doc"><div class="dm"><span class="cn">Circolare n. ${c.n}</span><span class="chip">${c.a}</span><span class="chip">${c.d}</span></div><h2>${c.t}</h2>${c.b.map(x=>`<p>${x}</p>`).join('')}<h3>Cosa fare</h3><ul>${c.k.map(x=>`<li>${chk}<span>${x}</span></li>`).join('')}</ul></article><aside class="side"><div class="ask"><h3>Hai un dubbio su questa circolare?</h3><p>Scrivi allo studio: ti risponde il professionista che segue la tua azienda.</p><a class="btn w" href="mailto:studio@studioassociatocaroli.it?subject=${encodeURIComponent('Circolare n. '+c.n)}">Scrivi allo studio</a></div><div class="pn">${p?`<a href="#circolare-${i-1}"><small>Più recente</small>${p.t}</a>`:''}${nx?`<a href="#circolare-${i+1}"><small>Precedente</small>${nx.t}</a>`:''}</div></aside></div>`};
+const route=()=>{const h=location.hash.slice(1);const inC=h==='circolari'||/^circolare-\d+$/.test(h);
+CV.hidden=!inC;SITE.hidden=inC;
+if(inC){h==='circolari'?vList():vDoc(+h.split('-')[1]);scrollTo(0,0)}else if(h){const el=document.getElementById(h);if(el)el.scrollIntoView()}};
+addEventListener('hashchange',route);route();
+
+const ral=document.getElementById('ral'),ml=document.getElementById('ml');let mens=13;
+const eur=v=>'€ '+String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const calc=()=>{const r=+ral.value,c=r*.30,t=r/13.5,i=r*.01,tt=r+c+t+i;ral.style.setProperty('--p',((r-15000)/45000*100)+'%');
+document.getElementById('ralv').textContent=eur(r);document.getElementById('tot').textContent=eur(tt);document.getElementById('mon').textContent='circa '+eur(tt/12)+' al mese, '+mens+' mensilità da '+eur(r/mens);
+const P=[['Retribuzione lorda',r,'#1d5cff'],['Contributi azienda',c,'#061f3d'],['TFR',t,'#c9a060'],['INAIL',i,'#9fb3d4']];
+document.getElementById('bar').innerHTML=P.map(p=>`<i style="width:${p[1]/tt*100}%;background:${p[2]}"></i>`).join('');
+document.getElementById('lg').innerHTML=P.map(p=>`<div><i style="background:${p[2]}"></i><span>${p[0]}</span><b>${eur(p[1])}</b></div>`).join('')};
+ral.addEventListener('input',calc);
+ml.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mens=+b.dataset.v;[...ml.children].forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});calc();
+document.getElementById('ask').addEventListener('click',()=>{document.getElementById('o').value='Paghe e personale';document.getElementById('m').value='Vorrei un calcolo del costo di un dipendente con retribuzione annua lorda di '+eur(+ral.value)+' su '+mens+' mensilità.'});
+const chat=document.getElementById('chat');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){chat.classList.add('play');io.disconnect()}})},{threshold:.35});io.observe(chat)}else chat.classList.remove('anim');
+const mbar=document.getElementById('mbar'),hero=document.getElementById('home');
+const io2=new IntersectionObserver(es=>{es.forEach(en=>mbar.classList.toggle('on',!en.isIntersecting))});io2.observe(hero);
+const tabKeys=el=>el.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const b=[...el.children],i=b.indexOf(document.activeElement);if(i<0)return;const n=b[(i+(e.key==='ArrowRight'?1:-1)+b.length)%b.length];n.focus();n.click()});
+['st','nt'].forEach(id=>tabKeys(document.getElementById(id)));
+
+const op=document.getElementById('op'),h=new Date(),wd=h.getDay(),mn=h.getHours()*60+h.getMinutes();
+const isOpen=wd>0&&wd<6&&((mn>=540&&mn<780)||(mn>=840&&mn<1050));
+op.textContent=isOpen?'Aperto ora':'Chiuso ora';if(isOpen)op.classList.add('on');
+
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const bad=[...f.querySelectorAll('[required]')].filter(x=>!x.checkValidity());f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(bad.length){bad.forEach(x=>x.setAttribute('aria-invalid','true'));ok.classList.add('on','err');ok.textContent='Controlla: '+bad.map(x=>x.id==='pv'?'consenso privacy':x.id==='e'?(x.value?'email non valida':'email'):x.closest('label').firstChild.textContent.trim().toLowerCase()).join(', ')+'.';bad[0].focus();return}ok.classList.remove('err');ok.textContent='Messaggio inviato. Lo studio ti risponde entro un giorno lavorativo; per urgenze chiama lo 0545 34188.';ok.classList.add('on');f.reset()});
+
+const t=document.getElementById('town'),aw=46,base=250,top=150;
+let s='<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5cff" stop-opacity="0"/><stop offset="1" stop-color="#1d5cff" stop-opacity=".18"/></linearGradient></defs><rect width="1200" height="260" fill="url(#gs)"/><circle cx="930" cy="96" r="44" fill="#c9a060"/>';
+s+=`<rect x="0" y="${top-36}" width="1200" height="36" fill="#1d5cff"/><rect x="0" y="${top-44}" width="1200" height="10" fill="#061f3d"/>`;
+for(let i=0;i<27;i++){const x=i*aw;s+=`<path d="M${x} ${top}h${aw}v${base-top}h-8v-62a15 15 0 0 0-30 0v62h-8z" fill="#1d5cff"/><path d="M${x+aw-8} ${top}h8v${base-top}h-8z" fill="#0b3fd0"/><rect x="${x+16}" y="${top-28}" width="14" height="18" rx="7" fill="#fff" fill-opacity=".85"/>`}
+s+=`<rect x="0" y="${base}" width="1200" height="10" fill="#061f3d"/>`;
+t.innerHTML=s;
+}
+</script>
+</body>
+</html>
